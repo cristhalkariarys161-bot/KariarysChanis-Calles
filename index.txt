@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AeroKAC Panamá: propuesta académica de suministro, organización y coordinación de materiales para operaciones aeroportuarias.">
+  <title>Centro de Información de Operaciones Aeroportuarias | AeroKAC Panamá</title>
+  <style>
+    :root {
+      --navy:#123B2A; --navy2:#1B573B; --blue:#23834B; --cyan:#9AD6A5;
+      --gold:#D9F06B; --ink:#24382D; --muted:#65776B; --pale:#F2F7F0;
+      --line:#DCE8DA; --white:#fff; --shadow:0 18px 50px rgba(18,59,42,.10);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+    h1,h2,h3,.brand{font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px,90%);margin:auto}
+    .section{padding:78px 0}
+    .soft{background:var(--pale)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-size:.76rem;font-weight:bold;letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}
+    .eyebrow:before{content:"";width:28px;height:3px;background:var(--gold)}
+    .section-title{color:var(--navy);font-size:clamp(2rem,4vw,3rem);line-height:1.2;letter-spacing:-.035em}
+    .section-title:after{content:"";display:block;width:65px;height:4px;margin-top:17px;border-radius:5px;background:linear-gradient(90deg,var(--blue) 68%,var(--gold) 68%)}
+    .section-heading{max-width:760px;margin:0 auto 40px;text-align:center}
+    .section-heading .section-title:after{margin-left:auto;margin-right:auto}
+    .section-heading p{color:var(--muted);margin-top:16px}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav-wrap{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-size:1.18rem;font-weight:800;line-height:1.1}
+    .brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:#fff;background:var(--navy);font-size:1.5rem}
+    .brand small{display:block;color:var(--blue);letter-spacing:.28em;font-size:.64rem}
+    .nav-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:16px}
+    .nav-links a{font-size:.83rem;font-weight:bold;color:#3A5062}
+    .nav-links a:hover{color:var(--blue)}
+    .nav-links .nav-cta{color:#fff;background:var(--navy);padding:9px 15px;border-radius:8px}
+    .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 85% 10%,rgba(154,214,165,.22),transparent 32%),linear-gradient(120deg,#0B2A1D,#123B2A 60%,#1B573B)}
+    .hero:before{content:"";position:absolute;width:500px;height:500px;right:-120px;top:-230px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.025)}
+    .hero-grid{position:relative;z-index:1;min-height:500px;padding:65px 0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}
+    .hero .eyebrow{color:#C8F0C5}
+    .hero h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.05em}
+    .hero h1 span{color:var(--cyan)}
+    .hero-rule{width:85px;height:4px;margin:24px 0;background:linear-gradient(90deg,var(--cyan) 70%,var(--gold) 70%)}
+    .hero-copy{color:#DCEBDD;font-size:1.04rem;max-width:590px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:0;border-radius:8px;font-weight:bold;font-size:.9rem;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--gold);color:var(--navy)}
+    .btn-outline{color:#fff;border:1px solid rgba(255,255,255,.5)}
+    .hero-photo-frame{position:relative;padding:9px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:rgba(255,255,255,.08);transform:rotate(1deg)}
+    .hero-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:15px}
+    .hero-label{position:absolute;left:-14px;bottom:22px;max-width:250px;background:#fff;color:var(--navy);padding:12px 15px;border-radius:10px;box-shadow:var(--shadow)}
+    .hero-label strong{display:block;font-size:.9rem}.hero-label span{color:var(--muted);font-size:.76rem}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;border-bottom:1px solid var(--line)}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px}
+    .trust-item+.trust-item{border-left:1px solid var(--line)}
+    .trust-symbol{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:10px;background:#E8F3E6;color:var(--blue);font-size:1.3rem}
+    .trust-item strong{display:block;color:var(--navy)}.trust-item span:last-child{color:var(--muted);font-size:.78rem}
+    .intro-grid,.founders-grid,.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}
+    .intro-copy p,.founders-copy p{color:var(--muted);margin-top:16px}
+    .mission-panel{padding:30px;border-radius:17px;color:#fff;background:var(--navy);box-shadow:var(--shadow)}
+    .mission-panel h3{margin-bottom:12px;font-size:1.3rem}.mission-panel p{color:#D6E9D8}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .card{padding:25px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(16,42,67,.035);transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .card-icon{width:49px;height:49px;display:grid;place-items:center;margin-bottom:16px;border-radius:13px;background:#E8F3E6;color:var(--blue);font-size:1.45rem}
+    .card h3{color:var(--navy);font-size:1.08rem;margin-bottom:9px}.card p{color:var(--muted);font-size:.93rem}
+    .mini-line{width:36px;height:3px;background:var(--gold);margin-top:17px}
+    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .process-card{text-align:center;padding:18px}
+    .step{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #B8DDBB;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 0 0 7px #E8F3E6;font-size:1.3rem;font-weight:bold}
+    .process-card h3{color:var(--navy);margin-bottom:8px}.process-card p{color:var(--muted);font-size:.94rem}
+    .process-note{margin-top:24px;text-align:center;color:var(--blue);font-weight:bold}
+    .founders-image-wrap{position:relative;padding:0 15px 15px 0}
+    .founders-image-wrap:before{content:"";position:absolute;right:0;bottom:0;width:70%;height:70%;border-radius:18px;background:var(--cyan);opacity:.5}
+    .founders-photo{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:17px;box-shadow:var(--shadow)}
+    .photo-caption{display:inline-block;position:relative;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);font-size:.8rem;font-weight:bold}
+    .founder-names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .founder{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff}
+    .founder strong{display:block;color:var(--navy)}.founder span{color:var(--blue);font-size:.82rem}
+    .career-tag{display:inline-block;margin-top:15px;padding:8px 12px;border-radius:8px;background:#E8F3E6;color:var(--navy);font-size:.86rem;font-weight:bold}
+    .client-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .client-pill{padding:11px 17px;border:1px solid var(--line);border-radius:30px;background:#fff;color:var(--navy);font-size:.9rem;font-weight:bold}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .photo-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(16,42,67,.05)}
+    .photo-card img{width:100%;height:190px;object-fit:cover;transition:transform .35s}
+    .photo-card:hover img{transform:scale(1.04)}
+    .photo-card p{padding:13px 15px;color:var(--navy);font-weight:bold}
+    .list-columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .list-panel{padding:25px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .list-panel h3{color:var(--navy);margin-bottom:12px}
+    ul,ol{padding-left:23px;color:var(--muted)}li{margin:7px 0}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(16,42,67,.04)}
+    table{width:100%;border-collapse:collapse;min-width:620px}
+    th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+    th{background:var(--navy);color:#fff;font-size:.9rem}
+    td{color:var(--ink)}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#F5F9FB}
+    .status{display:inline-block;padding:4px 9px;border-radius:20px;background:#E5F5F1;color:#176B3A;font-size:.78rem;font-weight:bold}
+    .notice{margin-top:12px;color:var(--muted);font-size:.84rem}
+    .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .media-card{padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .media-card h3{color:var(--navy);margin-bottom:9px}
+    .media-card p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+    video,audio{width:100%;border-radius:10px}
+    .kac-flight-board{margin:0 0 16px;padding:18px;border-radius:12px;background:linear-gradient(135deg,#0B2A1D,#14533C);color:#fff;box-shadow:0 10px 25px rgba(18,59,42,.13)}
+    .kac-flight-board .board-kicker{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:#C8F0C5}
+    .kac-flight-board h4{margin:4px 0 12px;font-size:1.12rem;color:#fff}
+    .kac-destinations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .kac-destinations span{padding:9px 6px;border:1px solid rgba(255,255,255,.22);border-radius:8px;text-align:center;font-size:.78rem;font-weight:bold;background:rgba(255,255,255,.08)}
+    .kac-destinations small{display:block;color:#C8F0C5;font-size:.62rem;font-weight:normal}
+    @media(max-width:700px){.kac-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .dark-section{background:var(--navy);color:#fff}
+    .dark-section .section-title{color:#fff}.dark-section .eyebrow{color:#C8F0C5}
+    .contact-grid{grid-template-columns:.85fr 1.15fr;align-items:start}
+    .contact-copy p{color:#C7DCCB;margin-top:15px}
+    .contact-detail{display:flex;gap:12px;margin-top:20px}.contact-detail strong{display:block}.contact-detail span{display:block;color:#C7DCCB;font-size:.88rem}
+    .form-card{padding:27px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+    .field{margin-bottom:14px}.field label{display:block;margin-bottom:6px;color:var(--navy);font-size:.87rem;font-weight:bold}
+    .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #D2E1D0;border-radius:8px;background:#FAFCF9;font:inherit;color:var(--ink)}
+    .field textarea{min-height:105px;resize:vertical}.form-card .btn{width:100%;font-size:.9rem}
+    .form-note{margin-top:11px;color:var(--muted);font-size:.78rem}
+    footer{padding:27px 0;background:#09271B;color:#C3D6C6;font-size:.84rem}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-brand{color:#fff;font-size:1.05rem;font-weight:bold}.footer-note{text-align:right}
+    .reveal{animation:appear .8s ease both}
+    @keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    .global-strip{overflow:hidden;background:var(--gold);color:var(--navy);padding:13px 0;font-weight:900;letter-spacing:.12em;font-size:.78rem}
+    .ticker-track{display:flex;width:max-content;white-space:nowrap;animation:marquee 45s linear infinite}.ticker-set{display:flex;align-items:center;gap:30px;padding-right:30px}
+    .ticker-track b{font-size:1.1rem}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .global-stats{padding:52px 0;background:linear-gradient(180deg,#F2F7F0,#fff)}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .stat-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 10px 28px rgba(18,59,42,.06)}
+    .stat-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#E8F3E6;color:var(--blue);font-size:1.2rem;margin-bottom:8px}
+    .stat-card strong{font-size:2rem;line-height:1.2;color:var(--blue)}
+    .stat-card span:last-child{color:var(--muted);font-size:.83rem;margin-top:5px}
+    .tracking-demo{margin-top:35px;padding:28px;border-radius:18px;background:var(--navy);color:#fff}
+    .tracking-demo h2{font-size:1.7rem}.tracking-demo p{color:#D6E9D8}
+    .tracking-flow{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:25px 0}
+    .track-step{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:78px;color:#D6E9D8;font-size:.8rem}
+    .track-step span{width:38px;height:38px;display:grid;place-items:center;border:2px solid #71917A;border-radius:50%;font-weight:bold}
+    .track-step.active span{background:var(--gold);border-color:var(--gold);color:var(--navy);animation:pulse 1.8s infinite}
+    .tracking-flow i{height:2px;flex:1;background:linear-gradient(90deg,var(--gold),#71917A)}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,240,107,.28)}50%{box-shadow:0 0 0 9px rgba(217,240,107,0)}}
+    .tracking-link{display:inline-block;margin-top:5px;padding:10px 15px;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:bold;font-size:.88rem}
+    .stats-note{font-size:.76rem!important;margin-top:15px;color:#BFD2C2!important}
+    .privacy-check{display:flex;gap:9px;align-items:flex-start;margin:4px 0 17px;color:var(--muted);font-size:.78rem}
+    .privacy-check input{margin-top:5px;accent-color:var(--blue)}
+
+    .hero-grid>div:last-child{position:relative}
+    .list-panel p{color:var(--muted);margin-bottom:12px}
+    .list-panel a{color:var(--blue);text-decoration:underline}
+    @media(max-width:900px){.nav-wrap{flex-direction:column;padding:13px 0}.nav-links{justify-content:center}.hero-grid{gap:25px}.section{padding:65px 0}}
+    @media(max-width:700px){.stats-grid{grid-template-columns:1fr}.tracking-flow{flex-wrap:wrap;justify-content:center}.tracking-flow i{min-width:20px}.track-step{min-width:68px}.hero-grid,.intro-grid,.founders-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{padding:50px 0}.hero-photo-frame{max-width:500px;margin:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-grid{grid-template-columns:1fr}.trust-item{justify-content:flex-start;padding:12px 0}.trust-item+.trust-item{border-left:0;border-top:1px solid var(--line)}.footer-inner{flex-direction:column;align-items:flex-start}.footer-note{text-align:left}.photo-grid{grid-template-columns:1fr 1fr}.media-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.container{width:91%}.nav-links{gap:9px 13px}.nav-links a{font-size:.76rem}.cards,.process-grid,.founder-names,.list-columns,.photo-grid{grid-template-columns:1fr}.section{padding:52px 0}.card,.form-card,.mission-panel{padding:21px}.hero h1{font-size:2.6rem}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio"><span class="brand-mark">✈</span><span>AeroKAC <small>PANAMÁ</small></span></a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a>
+        <a href="#servicios">Servicios</a><a href="#registro">Pasajeros</a><a href="#operaciones">Operaciones</a><a href="#vuelos">Vuelos</a><a href="#multimedia">Multimedia</a>
+        <a class="nav-cta" href="#consultas">Consultas / Registro ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Logística y suministros aeroportuarios</span>
+          <h1>Soluciones que impulsan la <span>operación aeroportuaria.</span></h1>
+          <div class="hero-rule"></div>
+          <p class="hero-copy">Suministro, organización y coordinación de materiales para apoyar las actividades diarias de las empresas que forman parte del entorno aeroportuario.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#servicios">Conoce nuestros servicios ↗</a><a class="btn btn-outline" href="#nosotras">Conócenos</a></div>
+        </div>
+        <div>
+          <div class="hero-photo-frame">
+            <img class="hero-photo" src="imagenes/foto-ambas.jpg" alt="Fotografía de Ana y Kariarys, creadoras de AeroKAC">
+          </div>
+          <div class="hero-label"><strong>Organización. Compromiso. Trabajo en equipo.</strong><span>Una propuesta académica con visión aeroportuaria.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="global-strip" aria-label="Alcance de la logística internacional">
+      <div class="ticker-track"><div class="ticker-set"><span>LOGÍSTICA INTERNACIONAL</span><b>✦</b><span>SEGUIMIENTO KAC 24/7</span><b>✦</b><span>CONEXIONES AÉREAS</span><b>✦</b><span>+5 PROVINCIAS</span><b>✦</b><span>LOGÍSTICA INTERNACIONAL</span><b>✦</b><span>SEGUIMIENTO KAC 24/7</span><b>✦</b><span>CONEXIONES AÉREAS</span><b>✦</b><span>+5 PROVINCIAS</span><b>✦</b></div><div class="ticker-set"><span>LOGÍSTICA INTERNACIONAL</span><b>✦</b><span>SEGUIMIENTO KAC 24/7</span><b>✦</b><span>CONEXIONES AÉREAS</span><b>✦</b><span>+5 PROVINCIAS</span><b>✦</b><span>LOGÍSTICA INTERNACIONAL</span><b>✦</b><span>SEGUIMIENTO KAC 24/7</span><b>✦</b><span>CONEXIONES AÉREAS</span><b>✦</b><span>+5 PROVINCIAS</span><b>✦</b></div></div>
+    </section>
+    <section class="global-stats">
+      <div class="container stats-grid">
+        <article class="stat-card"><span class="stat-icon">◎</span><strong>24/7</strong><span>Seguimiento de envíos KAC, disponible como concepto 24/7</span></article>
+        <article class="stat-card"><span class="stat-icon">✈</span><strong>+5</strong><span>Provincias de cobertura en Panamá</span></article>
+        <article class="stat-card"><span class="stat-icon">↗</span><strong>Global</strong><span>Conexión entre mercados y destinos</span></article>
+      </div>
+      <div class="container tracking-demo">
+        <div><span class="eyebrow">Seguimiento KAC Express</span><h2>Sigue tu envío con KAC Express</h2><p>Consulta el recorrido de tu envío mediante el sistema demostrativo My KAC.</p></div>
+        <div class="tracking-flow">
+          <div class="track-step active"><span>1</span><b>Solicitud</b></div><i></i><div class="track-step active"><span>2</span><b>Preparación</b></div><i></i><div class="track-step"><span>3</span><b>En tránsito</b></div><i></i><div class="track-step"><span>4</span><b>Entrega</b></div>
+        </div>
+        <a class="tracking-link" href="#vuelos">Consultar movimientos en My KAC ↗</a>
+        <p class="stats-note">Información demostrativa del proyecto académico AeroKAC Panamá. La cobertura indicada representa el alcance propuesto y no confirma una operación comercial activa.</p>
+      </div>
+    </section>
+
+    <div class="container trust-grid">
+      <div class="trust-item"><span class="trust-symbol">✓</span><div><strong>Gestión organizada</strong><span>Pedidos claros y estructurados</span></div></div>
+      <div class="trust-item"><span class="trust-symbol">◇</span><div><strong>Enfoque aeroportuario</strong><span>Materiales para distintas áreas</span></div></div>
+      <div class="trust-item"><span class="trust-symbol">↗</span><div><strong>Proceso coordinado</strong><span>Solicitud, preparación y entrega</span></div></div>
+    </div>
+
+    <section class="section" id="multimedia">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Recursos multimedia</span><h2 class="section-title">Seguridad y operaciones aeroportuarias</h2><p>Video y audio educativos con controles para reproducir y pausar.</p></div>
+        <div class="media-grid">
+          <div class="media-card"><h3>Video educativo · Información de vuelos KAC</h3><p>Presentación de destinos y movimientos aéreos de AeroKAC Panamá. Los destinos y datos mostrados son una simulación académica.</p>
+            <div class="kac-flight-board"><span class="board-kicker">AEROKAC PANAMÁ · KAC EXPRESS</span><h4>INFORMACIÓN DE VUELOS KAC</h4><div class="kac-destinations"><span><small>DESTINO 01</small>San José</span><span><small>DESTINO 02</small>Bocas del Toro</span><span><small>DESTINO 03</small>Chitré</span><span><small>DESTINO 04</small>Cartagena</span><span><small>DESTINO 05</small>Bogotá</span></div></div>
+            <video controls preload="metadata" poster="imagenes/aeropuerto.jpg">
+              <source src="multimedia/video_operaciones.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video. Revisa que exista el archivo multimedia/video_operaciones.mp4.
+            </video>
+            <p class="notice">Autoría del video: (escribe aquí quién lo creó o de dónde lo tomaste).</p>
+          </div>
+          <div class="media-card"><h3>Anuncio de embarque</h3><p>Audio de demostración de un anuncio simulado de embarque, con controles para reproducir y pausar.</p>
+            <audio controls preload="metadata"><source src="audio/anuncio.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio. Revisa que exista el archivo audio/anuncio.mp3.</audio>
+            <p class="notice">Texto del anuncio: “Atención pasajeros del vuelo KAC 205 con destino a Bocas del Toro. Favor dirigirse a la puerta de embarque indicada. Gracias”.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <span class="eyebrow">Quiénes somos</span><h2 class="section-title">Suministros para un entorno exigente</h2>
+          <p><strong>AeroKAC Panamá</strong>, basada en el concepto de <em>Airport Supply Solutions (ASS)</em>, es una empresa ficticia dedicada al suministro de materiales, equipos y productos necesarios para el desarrollo de las operaciones aeroportuarias.</p>
+          <p>Nos enfocamos en atender las necesidades de aerolíneas, empresas de asistencia en tierra (<strong>handling</strong>), servicios de mantenimiento, catering y otros operadores aeroportuarios.</p>
+          <p>Nuestro trabajo consiste en facilitar la solicitud de los productos, organizar y preparar los pedidos y coordinar su entrega, contribuyendo a que cada cliente disponga de los suministros que necesita para realizar sus actividades de manera eficiente.</p>
+        </div>
+        <aside class="mission-panel"><h3>Nuestra propuesta de valor</h3><p>Facilitar la gestión de suministros mediante un proceso organizado de solicitud, preparación y coordinación de entregas, con atención a las necesidades de cada organización y respeto por los procedimientos aplicables al entorno aeroportuario.</p></aside>
+      </div>
+    </section>
+
+    <section class="section soft" id="productos">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Catálogo de suministros</span><h2 class="section-title">Productos para cada operación</h2><p>Categorías de materiales destinadas a apoyar las necesidades administrativas, operativas y de mantenimiento del entorno aeroportuario.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">♧</div><h3>Equipos de seguridad</h3><p>Chalecos reflectantes, guantes, conos y artículos de protección y señalización para apoyar las prácticas de seguridad laboral.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">▤</div><h3>Materiales de oficina</h3><p>Papelería, carpetas, etiquetas y artículos de uso diario para respaldar las tareas administrativas y el control documental.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">✈</div><h3>Operaciones en tierra</h3><p>Materiales y accesorios de apoyo para las actividades de servicio en plataforma, según los requerimientos de cada cliente.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">✧</div><h3>Materiales de limpieza</h3><p>Productos y utensilios para apoyar la limpieza, la higiene y el orden de las instalaciones y los espacios de trabajo.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">⚙</div><h3>Suministros de mantenimiento</h3><p>Herramientas y materiales de apoyo para tareas generales de mantenimiento preventivo y conservación de instalaciones.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">▣</div><h3>Pedidos personalizados</h3><p>Organización de los artículos según la lista de materiales, cantidades e indicaciones proporcionadas por el cliente.</p><div class="mini-line"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Qué hacemos</span><h2 class="section-title">Servicios de suministro</h2><p>Un modelo de servicio centrado en el orden, la comunicación y la coordinación de cada pedido.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">⌕</div><h3>Recepción de solicitudes</h3><p>Registro de los materiales requeridos, cantidades y datos necesarios para comprender las necesidades del cliente.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">▦</div><h3>Preparación de pedidos</h3><p>Organización de los artículos solicitados y revisión de la lista antes de coordinar el despacho.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">⇢</div><h3>Coordinación de entrega</h3><p>Planificación de la entrega en el punto acordado, respetando los procedimientos y las autorizaciones correspondientes.</p><div class="mini-line"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="proceso">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Nuestro método de trabajo</span><h2 class="section-title">Tres pasos. Un proceso claro.</h2><p>Una secuencia sencilla para representar el recorrido de un pedido, desde su solicitud hasta la coordinación de la entrega.</p></div>
+        <div class="process-grid">
+          <article class="process-card"><div class="step">01</div><h3>Solicita</h3><p>El cliente indica los productos, las cantidades y los detalles necesarios para registrar su requerimiento.</p></article>
+          <article class="process-card"><div class="step">02</div><h3>Preparamos</h3><p>Se organizan los materiales y se verifica el pedido para facilitar una preparación ordenada.</p></article>
+          <article class="process-card"><div class="step">03</div><h3>Entregamos</h3><p>Se coordina la entrega en el punto autorizado y se confirma la información correspondiente al pedido.</p></article>
+        </div>
+        <p class="process-note">Solicitud → Preparación → Coordinación de entrega</p>
+      </div>
+    </section>
+
+    <section class="section" id="nosotras">
+      <div class="container founders-grid">
+        <div class="founders-image-wrap">
+          <img class="founders-photo" src="imagenes/foto-ambas.jpg" alt="Fotografía de Kariarys Chanis y Ana Calles, creadoras del proyecto" >
+          <span class="photo-caption">Kariarys Chanis &amp; Ana Calles · Co-creadoras</span>
+        </div>
+        <div class="founders-copy">
+          <span class="eyebrow">Las personas detrás del proyecto</span><h2 class="section-title">Sobre nosotras</h2>
+          <p>Somos <strong>Kariarys Chanis</strong> y <strong>Ana Calles</strong>, estudiantes de la carrera de Operaciones Aeroportuarias y co-creadoras de AeroKAC Panamá.</p>
+          <p>Este proyecto académico nace de nuestro interés por comprender cómo la logística y la gestión de suministros contribuyen al desarrollo de las actividades aeroportuarias. A través de esta propuesta, buscamos representar un proceso de abastecimiento organizado, desde la identificación de los materiales requeridos hasta la preparación y coordinación de su entrega.</p>
+          <p>Trabajar en AeroKAC Panamá nos permite poner en práctica la planificación, la comunicación, la creatividad y el trabajo en equipo. También nos invita a analizar la importancia de la responsabilidad, el orden y el cumplimiento de los procedimientos en un entorno donde la coordinación es fundamental.</p>
+          <p>Como estudiantes, vemos este proyecto como una oportunidad para fortalecer nuestros conocimientos y presentar una idea que refleje nuestro compromiso con el sector aeroportuario.</p>
+          <div class="founder-names"><div class="founder"><strong>Kariarys Chanis</strong><span>Co-creadora del proyecto</span></div><div class="founder"><strong>Ana Calles</strong><span>Co-creadora del proyecto</span></div></div>
+          <div class="career-tag">✦ Carrera: Operaciones Aeroportuarias</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="identidad">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Principios que nos guían</span><h2 class="section-title">Misión, visión y valores</h2><p>Los principios que orientan nuestra propuesta académica y la manera en que imaginamos una gestión de suministros responsable.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">◎</div><h3>Nuestra misión</h3><p>Proponer una solución de suministro que contribuya a la organización, preparación y coordinación de materiales para apoyar las actividades de las organizaciones aeroportuarias.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">↗</div><h3>Nuestra visión</h3><p>Consolidar una propuesta académica que represente un modelo de abastecimiento eficiente, organizado y orientado a las necesidades del sector aeroportuario.</p><div class="mini-line"></div></article>
+          <article class="card"><div class="card-icon">♡</div><h3>Nuestros valores</h3><p>Responsabilidad, compromiso, organización, eficiencia, comunicación, respeto, trabajo en equipo y mejora continua.</p><div class="mini-line"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clientes">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">A quién nos dirigimos</span><h2 class="section-title">Un enfoque para distintos equipos</h2><p>Nuestra propuesta está pensada para las necesidades de las organizaciones que participan en el ecosistema aeroportuario.</p></div>
+        <div class="client-list"><span class="client-pill">Aerolíneas</span><span class="client-pill">Empresas de handling</span><span class="client-pill">Equipos de mantenimiento</span><span class="client-pill">Empresas de catering</span><span class="client-pill">Operadores aeroportuarios</span></div>
+      </div>
+    </section>
+
+    <section class="section soft" id="galeria">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Entorno aeroportuario</span><h2 class="section-title">Imágenes de referencia</h2><p>Fotografías relacionadas con el contexto en el que se desarrolla nuestra propuesta.</p></div>
+        <div class="photo-grid">
+          <article class="photo-card"><img src="imagenes/avion.jpg" alt="Avión de pasajeros en el aire" loading="lazy"><p>Transporte aéreo</p></article>
+          <article class="photo-card"><img src="imagenes/equipaje.jpg" alt="Maletas de viaje en aeropuerto" loading="lazy"><p>Equipaje y pasajeros</p></article>
+          <article class="photo-card"><img src="imagenes/aeropuerto.jpg" alt="Operaciones aeroportuarias" loading="lazy"><p>Operaciones y logística</p></article>
+        </div>
+        <div class="list-panel" style="margin-top:22px">
+          <h3>Manejo y transporte del equipaje</h3>
+          <p>El equipaje facturado se <strong>pesa, etiqueta y registra</strong> en el mostrador de check-in. Después viaja por bandas transportadoras hasta el área de clasificación, donde se separa según el vuelo.<br>Finalmente, el personal de plataforma lo carga en la bodega de la aeronave y se coordina su entrega en la banda de equipaje del destino.</p>
+          <p><em>Recomendación:</em> identifica tu maleta con una etiqueta visible y revisa las restricciones de peso de la aerolínea antes de llegar al aeropuerto.</p>
+        </div>
+        <p class="notice">Créditos de las imágenes: (escribe aquí la fuente o autoría de cada fotografía).</p>
+      </div>
+    </section>
+
+    <section class="section" id="registro">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Atención al pasajero</span><h2 class="section-title">Atención y registro de pasajeros</h2><p>Una mirada al primer contacto del pasajero con el aeropuerto.</p></div>
+        <div class="list-columns">
+          <div class="list-panel"><h3>¿Cómo se registra un pasajero?</h3>
+            <p>El registro, conocido como <strong>check-in</strong>, es el primer paso del viaje. El pasajero presenta su <em>documento de identidad o pasaporte</em> y su reserva.<br>El agente verifica los datos, confirma el destino y asigna el asiento.</p>
+            <p>Durante el registro se pesa y etiqueta el equipaje que será facturado, y se informan las restricciones de peso y los artículos permitidos.</p>
+            <p>Al terminar, el agente entrega la <strong>tarjeta de embarque</strong>, que indica el número de vuelo, la puerta y la hora de abordaje. <em>Conviene llegar con anticipación.</em></p>
+          </div>
+          <div class="list-panel"><h3>Asistencia y atención especial</h3>
+            <p>Los aeropuertos ofrecen <strong>asistencia especial</strong> a personas con movilidad reducida, adultos mayores y menores que viajan solos.<br>Este servicio suele solicitarse con anticipación a la aerolínea.</p>
+            <p>El personal de atención al pasajero también orienta sobre <em>información de vuelos, equipaje extraviado y circulación dentro de la terminal</em>.</p>
+            <p>Si tienes una consulta, puedes usar el <a href="#consultas">formulario de consultas</a> de esta página.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="operaciones">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Información aeroportuaria</span><h2 class="section-title">Operaciones y atención al pasajero</h2><p>Esta sección incorpora contenidos educativos relacionados con las actividades habituales de un aeropuerto, tal como solicita la guía del proyecto.</p></div>
+        <div class="list-columns">
+          <div class="list-panel"><h3>Documentos que el pasajero debe verificar</h3>
+            <ul><li>Documento de identidad o pasaporte vigente.</li><li>Boleto o confirmación de reserva.</li><li>Tarjeta de embarque, física o digital.</li><li>Requisitos de visa y entrada del destino, cuando correspondan.</li><li>Restricciones de equipaje de la aerolínea.</li></ul>
+          </div>
+          <div class="list-panel"><h3>Etapas generales del proceso de embarque</h3>
+            <ol><li>Consultar la información del vuelo y la puerta asignada.</li><li>Realizar el registro o check-in.</li><li>Entregar el equipaje facturado, si corresponde.</li><li>Pasar por el control de seguridad.</li><li>Dirigirse a la puerta y presentar la tarjeta de embarque.</li><li>Esperar el llamado y abordar de forma ordenada.</li></ol>
+          </div>
+        </div>
+        <div class="list-panel" style="margin-top:22px"><h3>Sitios oficiales de consulta</h3>
+          <ul>
+            <li><a href="https://www.tocumenpanama.aero" target="_blank" rel="noopener">Aeropuerto Internacional de Tocumen</a>: información oficial del principal aeropuerto de Panamá.</li>
+            <li><a href="https://www.icao.int" target="_blank" rel="noopener">OACI (ICAO)</a>: organismo internacional de aviación civil.</li>
+            <li><a href="https://www.iata.org" target="_blank" rel="noopener">IATA</a>: asociación internacional de transporte aéreo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vuelos">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Consulta de vuelos</span><h2 class="section-title">Información de vuelos</h2><p>Ejemplo de una tabla de consulta con número de vuelo, destino, hora y estado.</p></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Número de vuelo</th><th>Destino</th><th>Hora</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>KAC 101</td><td>San José</td><td>08:15</td><td><span class="status">A tiempo</span></td></tr>
+              <tr><td>KAC 205</td><td>Bocas del Toro</td><td>09:40</td><td><span class="status">Embarcando</span></td></tr>
+              <tr><td>KAC 318</td><td>Chitré</td><td>11:20</td><td><span class="status">A tiempo</span></td></tr>
+              <tr><td>KAC 422</td><td>Cartagena</td><td>13:05</td><td><span class="status">Programado</span></td></tr>
+              <tr><td>KAC 530</td><td>Bogotá</td><td>15:30</td><td><span class="status">Programado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="notice"><strong>Importante:</strong> todos los números de vuelo, destinos, horarios y estados de esta tabla son simulados y se incluyen únicamente con fines académicos. No representan vuelos reales.</p>
+      </div>
+    </section>
+
+
+
+    <section class="section dark-section" id="consultas">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Hablemos de suministros</span><h2 class="section-title">Regístrate y cuéntanos qué necesitas</h2>
+          <p>Completa tus datos para registrarte como cliente de AeroKAC y contarnos qué tipo de suministros o servicios necesitas. Así podremos conocer mejor tu solicitud y dar seguimiento cuando el proyecto cuente con sus canales de atención habilitados.</p>
+          <p>El formulario es una demostración académica. No está conectado a una base de datos ni envía información a un sistema real.</p>
+          <div class="contact-detail"><span>✉</span><div><strong>Registro y consultas</strong><span>Formulario académico de registro de clientes y solicitudes.</span></div></div>
+          <div class="contact-detail"><span>⌖</span><div><strong>Panamá</strong><span>Proyecto académico orientado al sector aeroportuario.</span></div></div>
+        </div>
+        <form class="form-card" id="contact-form">
+          <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required></div>
+          <div class="field"><label for="apellido">Apellido</label><input id="apellido" name="apellido" type="text" placeholder="Tu apellido" required></div>
+          <div class="field"><label for="empresa">Empresa u organización</label><input id="empresa" name="empresa" type="text" placeholder="Nombre de la empresa"></div>
+          <div class="field"><label for="telefono">Teléfono / WhatsApp</label><input id="telefono" name="telefono" type="tel" placeholder="+507 6000-0000" required></div>
+          <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" required></div>
+          <div class="field"><label for="pais">País</label><select id="pais" name="pais" required><option value="">Selecciona tu país</option><option>Panamá</option><option>Costa Rica</option><option>Colombia</option><option>Estados Unidos</option><option>Otro</option></select></div>
+          <div class="field"><label for="tipo">¿Qué necesitas?</label><select id="tipo" name="tipo" required><option value="">Selecciona una opción</option><option>Equipaje perdido</option><option>Asistencia al pasajero</option><option>Información de vuelos</option><option>Consulta de productos</option><option>Solicitud de suministros</option><option>Información de servicios</option><option>Importación</option><option>Exportación</option><option>Otra consulta</option></select></div>
+          <div class="field"><label for="frecuencia">¿Con qué frecuencia realizarías solicitudes?</label><select id="frecuencia" name="frecuencia"><option>Es una solicitud única</option><option>Varias veces al mes</option><option>Una vez al mes</option><option>De manera ocasional</option></select></div>
+          <div class="field"><label for="mensaje">Cuéntanos más sobre tu consulta</label><textarea id="mensaje" name="mensaje" placeholder="Describe los productos, cantidades o información que necesitas..." required></textarea></div>
+          <label class="privacy-check"><input type="checkbox" required> Confirmo que los datos ingresados son correctos y acepto que se utilicen únicamente para esta demostración académica.</label>
+          <button class="btn btn-primary" type="submit">Registrarme y enviar consulta ↗</button>
+          <p class="form-note">Formulario de demostración académica. No guarda ni transmite tus datos a un servidor.</p>
+        </form>
+      </div>
+    </section>
+  </main>  
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">✈ AeroKAC Panamá</div><p>Suministro, organización y coordinación aeroportuaria.</p></div>
+      <div class="footer-note"><p>© 2026 AeroKAC Panamá</p><p>Proyecto académico ficticio · Operaciones Aeroportuarias</p></div>
+    </div>
+  </footer>
+
+  <script>Anuncio de Suministro internacional
+Presentación de un servicio de suministro de materiales de seguridad y apoyo operativo para una organización del entorno aeroportuario costarricense.
+
+Texto del anuncio: “Bienvenidos a AeroKAC Panamá. Presentamos nuestro servicio demostrativo de suministro internacional en Costa Rica. Esta propuesta contempla la organización y coordinación de materiales de seguridad aeroportuaria, incluyendo chalecos reflectantes, guantes de protección, conos de señalización y artículos de apoyo operativo. Nuestro proceso comprende la recepción de solicitudes, preparación de pedidos y coordinación de entregas. Con KAC Express y My KAC representamos el seguimiento digital de cada envío. AeroKAC Panamá, soluciones que impulsan la operación aeroportuaria”.
+    // Mensaje de demostración: el formulario no envía datos a un servidor.
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("Gracias por completar el formulario. Esta es una demostración académica y no se han enviado ni guardado tus datos.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
